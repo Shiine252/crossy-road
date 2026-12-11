@@ -1,0 +1,57 @@
+/* Page layout */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: #1d2b2a; color: #f4f0e1;
+  font-family: "Trebuchet MS", "Verdana", sans-serif;
+  touch-action: none; user-select: none;
+}
+#app {
+  position: relative; height: 100%; max-width: 520px; margin: 0 auto;
+  background: #7ec850;
+}
+canvas { display: block; width: 100%; height: 100%; }
+
+/* Score bar */
+#hud {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between;
+  padding: 10px 16px; font-size: 18px;
+  text-shadow: 0 2px 0 rgba(0,0,0,.35);
+  pointer-events: none;
+}
+#hud b { font-size: 26px; }
+
+/* Game over overlay */
+#gameover {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; background: rgba(20, 30, 28, .82); text-align: center;
+}
+#gameover.hidden { display: none; }
+#gameover h1 { margin: 0 0 4px; font-size: 44px; }
+#gameover p { margin: 0; font-size: 20px; }
+#reason { opacity: .75; margin-bottom: 8px !important; }
+#restart {
+  margin-top: 18px; padding: 12px 34px; font-size: 22px; font-weight: bold;
+  color: #1d2b2a; background: #ffd24a; border: 0; border-radius: 10px;
+  box-shadow: 0 5px 0 #b88f10; cursor: pointer;
+}
+#restart:active { transform: translateY(4px); box-shadow: 0 1px 0 #b88f10; }
+
+/* On-screen D-pad (shown on touch screens only) */
+#pad {
+  display: none; position: absolute; bottom: 14px; right: 14px;
+  width: 150px; height: 110px;
+  grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 4px;
+}
+#pad button {
+  border: 0; border-radius: 10px; font-size: 20px; color: #fff;
+  background: rgba(0,0,0,.4);
+}
+#pad button:active { background: rgba(0,0,0,.65); }
+#pad [data-dir=up]    { grid-column: 2; grid-row: 1; }
+#pad [data-dir=left]  { grid-column: 1; grid-row: 2; }
+#pad [data-dir=down]  { grid-column: 2; grid-row: 2; }
+#pad [data-dir=right] { grid-column: 3; grid-row: 2; }
+@media (pointer: coarse) { #pad { display: grid; } }
